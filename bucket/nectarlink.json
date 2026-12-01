@@ -1,5 +1,5 @@
 {
-    "version": "0.1.5",
+    "version": "0.1.6",
     "description": "Your Android phone and your PC, working as one. Notifications, messages, calls, clipboard, files, photos, screen mirroring and phone apps in windows. Local-first, encrypted, no account.",
     "homepage": "https://github.com/thtbee/nectarlink",
     "license": "GPL-3.0-or-later",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.5/Nectarlink-0.1.5-x64-setup.exe",
-            "hash": "9db9066b7024283a22db0ea026cd52584a0646a888239c559c0417eac6f32ac4"
+            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.6/Nectarlink-0.1.6-x64-setup.exe",
+            "hash": "9251b13534eaae1cbc1b8e8bf900e786be587f334f52fb42518932bc1366a81b"
         }
     },
     "installer": {

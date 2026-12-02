@@ -1,12 +1,12 @@
 {
-    "version": "2.6.1",
+    "version": "2.6.2",
     "description": "High-Resolution Lossless Desktop Music Player for Windows, Linux & macOS",
     "homepage": "https://github.com/Clash-Projects/LastWave-Desktop",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Clash-Projects/LastWave-Desktop/releases/download/v2.6.1/lastwave_2.6.1_windows-x86_64-portable.zip",
-            "hash": "b36eea63c561bca8e7076655c7eafe8c60fcbbb23fb24e7634a1b8d4af63bfb0"
+            "url": "https://github.com/Clash-Projects/LastWave-Desktop/releases/download/v2.6.2/lastwave_2.6.2_windows-x86_64-portable.zip",
+            "hash": "d06a1e1bca8624c9ca412b60f227f6cdcdcd0bcbc0591a1e244065236a535b4f"
         }
     },
     "bin": "lastwave_desktop.exe",

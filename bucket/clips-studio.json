@@ -1,5 +1,5 @@
 {
-    "version": "2.1.0",
+    "version": "3.0.0",
     "description": "Clips Kitty — free, open-source local AI video clipper that turns long streams and raw gameplay recordings into auto-captioned Shorts, Reels, and TikToks.",
     "homepage": "https://github.com/ColinGPT9/clips-studio",
     "license": "AGPL-3.0-or-later",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://huggingface.co/ColinGPT9/clips-studio-releases/resolve/main/ClipsKitty-2.1.0-x64.zip",
-            "hash": "7af93e64398be7e3e1932dd68a634e98f8e9c6d4dc123210914e067f91851908"
+            "url": "https://huggingface.co/ColinGPT9/clips-studio-releases/resolve/main/ClipsKitty-3.0.0-x64.zip",
+            "hash": "bc371abb4071552a9a05274684e4cc3faee74f32c287a3fca1e61a99fae65230"
         }
     },
     "pre_uninstall": "Get-Process -Name 'Clips Kitty' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",

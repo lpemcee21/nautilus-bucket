@@ -1,12 +1,12 @@
 {
-    "version": "1.7.0",
+    "version": "1.7.1",
     "description": "Search, preview, download and convert Clone Hero and YARG charts from RhythmVerse and Chorus Encore.",
     "homepage": "https://chartmanager.app/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xlzipx/clone-hero-chart-manager/releases/download/v1.7.0/CHM-Setup-1.7.0.exe",
-            "hash": "fb612891acd51c236fa55372bc07cbf4015b031b701429ed3d60a2487cf9cd80"
+            "url": "https://github.com/xlzipx/clone-hero-chart-manager/releases/download/v1.7.1/CHM-Setup-1.7.1.exe",
+            "hash": "5013c05bffc24984cebac937b2f00b933abd50d1b01050be65f6035808624f23"
         }
     },
     "installer": {

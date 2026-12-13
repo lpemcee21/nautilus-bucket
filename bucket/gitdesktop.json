@@ -1,12 +1,12 @@
 {
-    "version": "0.17.0",
+    "version": "0.17.1",
     "description": "AI-native, keyboard-first desktop Git client built on Tauri 2",
     "homepage": "https://github.com/theBGuy/GitDesktop",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/theBGuy/GitDesktop/releases/download/v0.17.0/GitDesktop_0.17.0_x64_en-US.msi",
-            "hash": "598b79585b8c9019ac58a75701d84b3f0035dd28cb88746aa0616cd9407f475a"
+            "url": "https://github.com/theBGuy/GitDesktop/releases/download/v0.17.1/GitDesktop_0.17.1_x64_en-US.msi",
+            "hash": "6049cc07221b8eb68656fe7db588be8f9cc1035abc4ae3665e3e73453f7b0c20"
         }
     },
     "extract_dir": "PFiles\\GitDesktop",

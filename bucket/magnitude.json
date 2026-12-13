@@ -1,0 +1,38 @@
+{
+    "version": "0.3.29",
+    "description": "Inference engine and desktop app that tiers models across GPU, RAM and SSD so large local models run on ordinary PCs.",
+    "homepage": "https://magnitude.dev/",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.29/magnitude-desktop-windows-x64-0.3.29.exe",
+            "hash": "ae7c5bb511d99b51454ebcd5b9bb48d8e07e76ca6c2fd73b08024dbdab958de4"
+        }
+    },
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\magnitude-desktop-windows-x64-$version.exe\" \"$dir\"",
+            "Get-ChildItem -LiteralPath \"$dir\\`$_12_\" -Force | Move-Item -Destination $dir -Force",
+            "Remove-Item -LiteralPath \"$dir\\`$_12_\", \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall Magnitude.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "Remove-Item -LiteralPath \"$dir\\magnitude-desktop-windows-x64-$version.exe\" -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": "Magnitude.exe",
+    "shortcuts": [
+        [
+            "Magnitude.exe",
+            "Magnitude"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/magnitudedev/magnitude",
+        "regex": "cli@([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%40$version/magnitude-desktop-windows-x64-$version.exe"
+            }
+        }
+    }
+}

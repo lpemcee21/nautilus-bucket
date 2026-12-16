@@ -1,12 +1,12 @@
 {
-    "version": "0.3.34",
+    "version": "0.3.35",
     "description": "Inference engine and desktop app that tiers models across GPU, RAM and SSD so large local models run on ordinary PCs.",
     "homepage": "https://magnitude.dev/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.34/magnitude-desktop-windows-x64-0.3.34.exe",
-            "hash": "1ba28af3d1f370e689103cd4142648e7ce2769bcb4a36a4c31aded9461702bfd"
+            "url": "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev/cli%400.3.35/magnitude-desktop-windows-x64-0.3.35.exe",
+            "hash": "cf4a85795ecb65b2a95ebb44969d1579a426b6232fb296ea756fa920ec72b1e7"
         }
     },
     "installer": {

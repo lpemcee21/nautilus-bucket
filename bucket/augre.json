@@ -1,12 +1,12 @@
 {
-    "version": "0.1.62",
+    "version": "0.1.63",
     "description": "Free desktop EPUB reader that reads books aloud with on-device AI voices",
     "homepage": "https://getaugre.com/",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://bucket.getaugre.com/updates/app-v0.1.62/Augre_0.1.62_x64_en-US.msi",
-            "hash": "c24b86920574e80cfa2a5c75d69d5a295aad7b9a76f6e83f1a996267d6fcdf49"
+            "url": "https://bucket.getaugre.com/updates/app-v0.1.63/Augre_0.1.63_x64_en-US.msi",
+            "hash": "7f409973ad1429f039ea782259940a944cec6b47d81ef6746e4be99665dd9928"
         }
     },
     "extract_dir": "PFiles\\Augre",

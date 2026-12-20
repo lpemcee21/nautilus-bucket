@@ -1,5 +1,5 @@
 {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "description": "An open-source low-code modding framework to create, manage, and use themes and plugins for the Steam desktop client.",
     "homepage": "https://steambrew.app/",
     "license": "MIT",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/SteamClientHomebrew/Millennium/releases/download/v3.7.0/millennium-v3.7.0-windows-x86_64.zip",
-            "hash": "d85efc841fa92780823cc9c58d2041667d440e86a61857a231f9af329c04c31c"
+            "url": "https://github.com/SteamClientHomebrew/Millennium/releases/download/v3.8.0/millennium-v3.8.0-windows-x86_64.zip",
+            "hash": "33819a491225f36c3a1ff030a332937eeb7e0ee3ebf7a0b9558457c01c317579"
         }
     },
     "installer": {

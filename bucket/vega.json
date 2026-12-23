@@ -1,16 +1,16 @@
 {
-    "version": "2.4.0",
+    "version": "3.1.0",
     "description": "Open-source media streaming and casting engine for TV and Desktop",
     "homepage": "https://vega.zendax.me/",
     "license": "PolyForm-Noncommercial-1.0.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/vega-org/vega-desktop/releases/download/v2.4.0/Vega_2.4.0_x64-setup.exe",
-            "hash": "8f0ac410c2c46c838d2cca912388c0a8ee1306f49ec064ce0f5d61e9cab1ea5f"
+            "url": "https://github.com/vega-org/vega-desktop/releases/download/v3.1.0/Vega_3.1.0_x64-setup.exe",
+            "hash": "a5de912d48865f31fc49ad33ddabcf0c2765b3d65c66c6d6030c590ee7391588"
         },
         "arm64": {
-            "url": "https://github.com/vega-org/vega-desktop/releases/download/v2.4.0/Vega_2.4.0_arm64-setup.exe",
-            "hash": "fcd75d0524161c038bb529b0ff1439262b82386d9488fe509e9865631b7516c7"
+            "url": "https://github.com/vega-org/vega-desktop/releases/download/v3.1.0/Vega_3.1.0_arm64-setup.exe",
+            "hash": "c1ccdbf401d81d077819a802421611dd373715ec0a5a0d8344f57367ff4310d5"
         }
     },
     "installer": {

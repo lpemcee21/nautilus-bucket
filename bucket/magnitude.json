@@ -11,10 +11,11 @@
     },
     "installer": {
         "script": [
-            "Expand-7zipArchive \"$dir\\magnitude-desktop-windows-x64-$version.exe\" \"$dir\"",
-            "Get-ChildItem -LiteralPath \"$dir\\`$_12_\" -Force | Move-Item -Destination $dir -Force",
-            "Remove-Item -LiteralPath \"$dir\\`$_12_\", \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall Magnitude.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
-            "Remove-Item -LiteralPath \"$dir\\magnitude-desktop-windows-x64-$version.exe\" -Force -ErrorAction SilentlyContinue"
+            "Expand-7zipArchive \"$dir\\magnitude-desktop-windows-x64-$version.exe\" \"$dir\\raw\"",
+            "$src = if (Test-Path \"$dir\\raw\\Magnitude.exe\") { \"$dir\\raw\" } else { (Get-ChildItem -LiteralPath \"$dir\\raw\" -Directory -Force | Where-Object { Test-Path (Join-Path $_.FullName 'Magnitude.exe') } | Select-Object -First 1).FullName }",
+            "if (-not $src) { throw 'Could not locate Magnitude.exe inside NSIS archive.' }",
+            "Get-ChildItem -LiteralPath $src -Force | Where-Object { $_.Name -notlike '$*' -and $_.Name -notlike 'Uninstall*' } | Move-Item -Destination $dir -Force",
+            "Remove-Item -LiteralPath \"$dir\\raw\", \"$dir\\magnitude-desktop-windows-x64-$version.exe\" -Recurse -Force -ErrorAction SilentlyContinue"
         ]
     },
     "bin": "Magnitude.exe",

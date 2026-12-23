@@ -1,18 +1,25 @@
 {
-    "version": "2.3.0",
+    "version": "2.4.0",
     "description": "Open-source media streaming and casting engine for TV and Desktop",
     "homepage": "https://vega.zendax.me/",
     "license": "PolyForm-Noncommercial-1.0.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/vega-org/vega-desktop/releases/download/app-v2.3.0/Vega_2.3.0_x64-setup.exe",
-            "hash": "02b1b865af980807218793c3bdc2a334a9acb4aaef69269f865bc06573cd8e63"
+            "url": "https://github.com/vega-org/vega-desktop/releases/download/v2.4.0/Vega_2.4.0_x64-setup.exe",
+            "hash": "8f0ac410c2c46c838d2cca912388c0a8ee1306f49ec064ce0f5d61e9cab1ea5f"
+        },
+        "arm64": {
+            "url": "https://github.com/vega-org/vega-desktop/releases/download/v2.4.0/Vega_2.4.0_arm64-setup.exe",
+            "hash": "fcd75d0524161c038bb529b0ff1439262b82386d9488fe509e9865631b7516c7"
         }
     },
     "installer": {
         "script": [
-            "Expand-7zipArchive \"$dir\\Vega_${version}_x64-setup.exe\" \"$dir\"",
-            "Remove-Item \"$dir\\Vega_${version}_x64-setup.exe\", \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue"
+            "$setup = (Get-ChildItem \"$dir\\Vega_${version}_*-setup.exe\" | Select-Object -First 1).FullName",
+            "Expand-7zipArchive $setup \"$dir\\raw\"",
+            "Get-ChildItem \"$dir\\raw\" -Force | Where-Object { $_.Name -notlike '$*' -and $_.Name -notlike 'uninstall*' } | Move-Item -Destination \"$dir\" -Force",
+            "Get-ChildItem \"$dir\\raw\" -Directory -Force | Where-Object { $_.Name -match '^\\$_\\d+_$' } | ForEach-Object { Get-ChildItem $_.FullName -Force | Where-Object { $_.Name -notlike 'uninstall*' } | Move-Item -Destination \"$dir\" -Force }",
+            "Remove-Item \"$dir\\raw\", $setup -Recurse -Force -ErrorAction SilentlyContinue"
         ]
     },
     "bin": "Vega.exe",
@@ -23,13 +30,15 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/vega-org/vega-desktop",
-        "regex": "app-v([\\d.]+)"
+        "github": "https://github.com/vega-org/vega-desktop"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/vega-org/vega-desktop/releases/download/app-v$version/Vega_$version_x64-setup.exe"
+                "url": "https://github.com/vega-org/vega-desktop/releases/download/v$version/Vega_$version_x64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/vega-org/vega-desktop/releases/download/v$version/Vega_$version_arm64-setup.exe"
             }
         }
     }

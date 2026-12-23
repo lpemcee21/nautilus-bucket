@@ -1,20 +1,25 @@
 {
-    "version": "0.8.16",
+    "version": "0.8.17",
     "description": "Your ultimate agentic markdown workspace",
     "homepage": "https://neverwrite.app/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.16/NeverWrite_0.8.16_Windows_x64_Setup.exe",
-            "hash": "4198ad9fde8193e7ee89e0a6fb41d84c189a92a0e04276b6b7423fe8485ded96"
+            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.17/NeverWrite_0.8.17_Windows_x64_Setup.exe",
+            "hash": "3a614cc2b1a75642396516a8ced05d3c1ddc4cabbeb914a30e86b7cb04973ab0"
+        },
+        "arm64": {
+            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.17/NeverWrite_0.8.17_Windows_ARM64_Setup.exe",
+            "hash": "511a5fd137bbbf1d613454db8bf020a42405917f3355ee528c68e31ffa9efa6a"
         }
     },
     "installer": {
         "script": [
-            "Expand-7zipArchive \"$dir\\NeverWrite_$version_Windows_x64_Setup.exe\" \"$dir\"",
-            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-            "Remove-Item \"$dir\\NeverWrite_$version_Windows_x64_Setup.exe\" -Force",
-            "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -Force"
+            "$setup = (Get-ChildItem \"$dir\\NeverWrite_${version}_Windows_*_Setup.exe\" | Select-Object -First 1).FullName",
+            "Expand-7zipArchive $setup \"$dir\"",
+            "$inner = (Get-ChildItem \"$dir\\`$PLUGINSDIR\\app-*.7z\" | Select-Object -First 1).FullName",
+            "Expand-7zipArchive $inner \"$dir\"",
+            "Remove-Item $setup, \"$dir\\`$PLUGINSDIR\" -Recurse -Force -ErrorAction SilentlyContinue"
         ]
     },
     "bin": "NeverWrite.exe",
@@ -31,6 +36,9 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v$version/NeverWrite_$version_Windows_x64_Setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v$version/NeverWrite_$version_Windows_ARM64_Setup.exe"
             }
         }
     }

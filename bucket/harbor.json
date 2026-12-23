@@ -1,19 +1,19 @@
 {
-    "version": "1.0.3-beta",
-    "description": "A custom Stremio client built for adventure",
-    "homepage": "https://github.com/Harborofficial/Harbor",
+    "version": "1.0.4-beta",
+    "description": "A custom Stremio client built for adventure (HarborCommunity Shipyard edition)",
+    "homepage": "https://github.com/HarborCommunity/Harbor",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Harborofficial/Harbor/releases/download/v1.0.3-beta/harbor-shipyard-v1.0.3-beta.exe#/harbor-shipyard.exe",
-            "hash": "5ac450a80db6b64d62936296eb6ce75080bea94ddfffca33f5baa013d167779a"
+            "url": "https://github.com/HarborCommunity/Harbor/releases/download/v1.0.4-beta/harbor-shipyard-v1.0.4-beta-windows.exe#/harbor-shipyard.exe",
+            "hash": "88f51a455689cc44d99c5773dbbd52849a3eb69754fd1b1a853b648eed63e991"
         }
     },
     "installer": {
         "script": [
             "$fs = [System.IO.File]::OpenRead(\"$dir\\harbor-shipyard.exe\")",
             "try {",
-            "    $tailLen = [Math]::Min(16777216L, $fs.Length)",
+            "    $tailLen = [Math]::Min(67108864L, $fs.Length)",
             "    $tailOffset = $fs.Length - $tailLen",
             "    $buf = New-Object byte[] $tailLen",
             "    $null = $fs.Seek($tailOffset, [System.IO.SeekOrigin]::Begin)",
@@ -49,14 +49,14 @@
         ]
     ],
     "checkver": {
-        "url": "https://api.github.com/repos/Harborofficial/Harbor/releases/latest",
+        "url": "https://api.github.com/repos/HarborCommunity/Harbor/releases/latest",
         "jsonpath": "$.assets[*].browser_download_url",
-        "regex": "/releases/download/v(?<tag>[^/]+)/(?<file>harbor-shipyard-v([\\d.]+(?:-beta)?)(?:-stable)?\\.exe)"
+        "regex": "/releases/download/v(?<tag>[^/]+)/(?<file>harbor-shipyard-v([\\d.]+(?:-beta)?)(?:-stable)?(?:-windows)?\\.exe)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Harborofficial/Harbor/releases/download/v$matchTag/$matchFile#/harbor-shipyard.exe"
+                "url": "https://github.com/HarborCommunity/Harbor/releases/download/v$matchTag/$matchFile#/harbor-shipyard.exe"
             }
         }
     }

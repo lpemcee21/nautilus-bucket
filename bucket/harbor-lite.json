@@ -1,0 +1,42 @@
+{
+    "version": "0.9.246",
+    "description": "Community continuation of Harbor Stremio client with restored post-sunset Trakt, MAL, AniList, and static feed integrations",
+    "homepage": "https://github.com/crazyrabbit0/harbor",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/crazyrabbit0/harbor/releases/download/v0.9.246/Harbor_0.9.246_x64-setup.exe",
+            "hash": "d0cd234879b2458dc0f63cd62498630cd1b0da955bea699b24a95328f2456797"
+        }
+    },
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\Harbor_${version}_x64-setup.exe\" \"$dir\\raw\"",
+            "Get-ChildItem \"$dir\\raw\" -Force | Where-Object { $_.Name -notlike '$*' -and $_.Name -notlike 'uninstall*' } | Move-Item -Destination \"$dir\" -Force",
+            "Get-ChildItem \"$dir\\raw\" -Directory -Force | Where-Object { $_.Name -match '^\\$_\\d+_$' } | ForEach-Object { Get-ChildItem $_.FullName -Force | Where-Object { $_.Name -notlike 'uninstall*' } | Move-Item -Destination \"$dir\" -Force }",
+            "Remove-Item \"$dir\\raw\", \"$dir\\Harbor_${version}_x64-setup.exe\" -Recurse -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": [
+        [
+            "harbor.exe",
+            "harbor-lite"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "harbor.exe",
+            "Harbor Lite"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/crazyrabbit0/harbor"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/crazyrabbit0/harbor/releases/download/v$version/Harbor_$version_x64-setup.exe"
+            }
+        }
+    }
+}

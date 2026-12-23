@@ -17,8 +17,8 @@
     "installer": {
         "script": [
             "Expand-7zipArchive \"$dir\\Nectarlink-$version-x64-setup.exe\" \"$dir\\raw\"",
-            "Get-ChildItem \"$dir\\raw\" | Where-Object { $_.Name -notlike '$*' } | Move-Item -Destination \"$dir\" -Force",
-            "if (Test-Path \"$dir\\raw\\`$_2_\") { Get-ChildItem \"$dir\\raw\\`$_2_\" | Move-Item -Destination \"$dir\" -Force }",
+            "Get-ChildItem \"$dir\\raw\" -Force | Where-Object { $_.Name -notlike '$*' -and $_.Name -notlike 'uninstall*' } | Move-Item -Destination \"$dir\" -Force",
+            "Get-ChildItem \"$dir\\raw\" -Directory -Force | Where-Object { $_.Name -match '^\\$_\\d+_$' } | ForEach-Object { Get-ChildItem $_.FullName -Force | Where-Object { $_.Name -notlike 'uninstall*' } | Move-Item -Destination \"$dir\" -Force }",
             "Remove-Item \"$dir\\raw\", \"$dir\\Nectarlink-$version-x64-setup.exe\" -Recurse -Force -ErrorAction SilentlyContinue"
         ]
     },

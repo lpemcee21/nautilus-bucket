@@ -21,3 +21,32 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SKIP_UPDATED: '1'
+      - name: Sync README manifest versions
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $readmePath = 'README.md'
+          $content = Get-Content -LiteralPath $readmePath -Raw
+          $updated = $content
+          Get-ChildItem -LiteralPath 'bucket' -Filter '*.json' -File | ForEach-Object {
+            $app = $_.BaseName
+            $ver = [string](Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).version
+            if ($ver) {
+              $escaped = [regex]::Escape($app)
+              $pattern = "(\|\s*\[``$escaped\.json``\]\(bucket/$escaped\.json\)\s*\|\s*)``[^``]+``(\s*\|)"
+              $updated = [regex]::Replace($updated, $pattern, "`${1}``$ver```${2}")
+            }
+          }
+          if ($updated -ne $content) {
+            [System.IO.File]::WriteAllText((Resolve-Path -LiteralPath $readmePath).Path, $updated, (New-Object System.Text.UTF8Encoding($false)))
+            $basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$($env:GITHUB_TOKEN)"))
+            $authHeader = "http.https://github.com/.extraheader=AUTHORIZATION: basic $basic"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add README.md
+            git commit -m 'docs: sync README manifest versions'
+            git -c $authHeader pull --rebase --autostash origin main
+            git -c $authHeader push origin main
+          }

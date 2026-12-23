@@ -1,0 +1,40 @@
+{
+    "version": "0.31.0",
+    "description": "Open-source desktop app to control wireless earbuds and headphones from one place (Soundcore, Bose, JBL, Sony, Galaxy Buds, Nothing, SOUNDPEATS, QCY, OnePlus, Sennheiser, Jabra, and more) — ANC, equalizer, touch controls, no account or internet.",
+    "homepage": "https://omega-destroyer.github.io/PairFree/",
+    "license": "GPL-3.0",
+    "notes": [
+        "Pair your earbuds in Windows Bluetooth settings first (Bose QC Ultra Headphones 2nd Gen also support USB-C control).",
+        "PairFree stores settings in PairFree.toml beside the executable; Scoop persists this file across updates.",
+        "Decline PairFree's built-in GitHub update check on first launch (or disable it in Settings) so Scoop manages updates."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.31.0/PairFree.exe",
+            "hash": "f9dd3bd40983106bdf270a573ad70a3bcb31d287a7853d1d4f37fb37429f944f"
+        }
+    },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\PairFree.toml\")) { New-Item \"$dir\\PairFree.toml\" -ItemType File -Force | Out-Null }",
+    "pre_uninstall": [
+        "Get-Process -Name 'PairFree' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "if ((Test-Path \"$dir\\PairFree.toml\") -and !(Get-Item \"$dir\\PairFree.toml\").LinkType) { New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null; Copy-Item \"$dir\\PairFree.toml\" \"$persist_dir\\PairFree.toml\" -Force }"
+    ],
+    "bin": "PairFree.exe",
+    "shortcuts": [
+        [
+            "PairFree.exe",
+            "PairFree"
+        ]
+    ],
+    "persist": "PairFree.toml",
+    "checkver": {
+        "github": "https://github.com/Omega-Destroyer/PairFree"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v$version/PairFree.exe"
+            }
+        }
+    }
+}

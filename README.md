@@ -50,7 +50,7 @@ scoop install nautilus-bucket/axis
 | [pairfree](https://omega-destroyer.github.io/PairFree/) | [`pairfree.json`](bucket/pairfree.json) | `0.31.0` | Open-source app to control wireless earbuds and headphones from one place (ANC, equalizer, touch controls, no account or internet). | `scoop install nautilus-bucket/pairfree` |
 | [quickadb](https://github.com/codefl0w/QuickADB) | [`quickadb.json`](bucket/quickadb.json) | `5.3.6` | Python-based graphical interface for automating ADB & fastboot commands. | `scoop install nautilus-bucket/quickadb` |
 | [spotifast](https://spotifast.rocks/) | [`spotifast.json`](bucket/spotifast.json) | `0.18.0` | Spotify, native and fast — lightweight desktop music client built with Rust and egui (formerly `fastpotify`). | `scoop install nautilus-bucket/spotifast` |
-| [vega](https://vega.zendax.me/) | [`vega.json`](bucket/vega.json) | `2.4.0` | Open-source media streaming and casting engine for TV and Desktop. | `scoop install nautilus-bucket/vega` |
+| [vega](https://vega.zendax.me/) | [`vega.json`](bucket/vega.json) | `3.1.0` | Open-source media streaming and casting engine for TV and Desktop. | `scoop install nautilus-bucket/vega` |
 
 ## Updating Apps
 

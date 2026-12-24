@@ -1,5 +1,5 @@
 {
-    "version": "0.31.0",
+    "version": "0.32.0",
     "description": "Open-source desktop app to control wireless earbuds and headphones from one place (Soundcore, Bose, JBL, Sony, Galaxy Buds, Nothing, SOUNDPEATS, QCY, OnePlus, Sennheiser, Jabra, and more) — ANC, equalizer, touch controls, no account or internet.",
     "homepage": "https://omega-destroyer.github.io/PairFree/",
     "license": "GPL-3.0",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.31.0/PairFree.exe",
-            "hash": "f9dd3bd40983106bdf270a573ad70a3bcb31d287a7853d1d4f37fb37429f944f"
+            "url": "https://github.com/Omega-Destroyer/PairFree/releases/download/v0.32.0/PairFree.exe",
+            "hash": "fbba3b0d97deed744d31c949748ada12bac2fd0f523da6f25d28e140ca0451e0"
         }
     },
     "pre_install": "if (!(Test-Path \"$persist_dir\\PairFree.toml\")) { New-Item \"$dir\\PairFree.toml\" -ItemType File -Force | Out-Null }",

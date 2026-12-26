@@ -1,12 +1,12 @@
 {
-    "version": "0.9.249",
+    "version": "0.9.250",
     "description": "Community continuation of Harbor Stremio client with restored post-sunset Trakt, MAL, AniList, and static feed integrations",
     "homepage": "https://github.com/crazyrabbit0/harbor",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/crazyrabbit0/harbor/releases/download/v0.9.249/Harbor_0.9.249_x64-setup.exe",
-            "hash": "2f472881fd7274c6d26857a70cca1600e65f7604ee40ec0261874aa46313cd3d"
+            "url": "https://github.com/crazyrabbit0/harbor/releases/download/v0.9.250/Harbor_0.9.250_x64-setup.exe",
+            "hash": "e265d0b274cfb989e62000e81d9f81693a26648950a9de4d75c4e168951200de"
         }
     },
     "installer": {

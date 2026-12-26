@@ -1,12 +1,12 @@
 {
-    "version": "1.0.4-beta",
+    "version": "1.1.0-beta",
     "description": "A custom Stremio client built for adventure (HarborCommunity Shipyard edition)",
     "homepage": "https://github.com/HarborCommunity/Harbor",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/HarborCommunity/Harbor/releases/download/v1.0.4-beta/harbor-shipyard-v1.0.4-beta-windows.exe#/harbor-shipyard.exe",
-            "hash": "88f51a455689cc44d99c5773dbbd52849a3eb69754fd1b1a853b648eed63e991"
+            "url": "https://github.com/HarborCommunity/Harbor/releases/download/v1.1.0-beta/harbor-shipyard-v1.1.0-beta-windows.exe#/harbor-shipyard.exe",
+            "hash": "7b2816700d64946df4cdadb54a0893bec527f789bbdca7648739d926bfc41633"
         }
     },
     "installer": {

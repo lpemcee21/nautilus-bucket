@@ -1,16 +1,16 @@
 {
-    "version": "3.2.0",
+    "version": "3.3.1",
     "description": "High-Resolution Lossless Desktop Music Player for Windows, Linux & macOS",
     "homepage": "https://github.com/Clash-Projects/LastWave-Desktop",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Clash-Projects/LastWave-Desktop/releases/download/v3.2.0/LastWave_3.2.0_x64-portable.zip",
-            "hash": "61c268f101809285d566204b3bbbd2659e9a311ffc2baf306b228a21700323a7"
+            "url": "https://github.com/Clash-Projects/LastWave-Desktop/releases/download/v3.3.1/LastWave_3.3.1_x64-portable.zip",
+            "hash": "32c6fb26b4e1183507d5ad2722d2943c8ee8c4d65b18255378b0dcdc5aef3ace"
         },
         "arm64": {
-            "url": "https://github.com/Clash-Projects/LastWave-Desktop/releases/download/v3.2.0/LastWave_arm64_3.2.0-portable.zip",
-            "hash": "ca41f667ea19e0aec80269886391b9a9c5d9374790f21a1f0d335ad7b11f4527"
+            "url": "https://github.com/Clash-Projects/LastWave-Desktop/releases/download/v3.3.1/LastWave_arm64_3.3.1-portable.zip",
+            "hash": "ae096734c0ed3f844ad5425c83f764033c8df5c6042aadd904724330741a89f2"
         }
     },
     "extract_dir": "lastwave",

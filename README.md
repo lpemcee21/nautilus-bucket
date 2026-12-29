@@ -30,7 +30,7 @@ scoop install nautilus-bucket/axis
 
 | App | Manifest | Version | Description | Install Command |
 |-----|----------|---------|-------------|-----------------|
-| [augre](https://getaugre.com/) | [`augre.json`](bucket/augre.json) | `0.1.65` | Free desktop EPUB reader that reads books aloud with on-device AI voices. | `scoop install nautilus-bucket/augre` |
+| [augre](https://getaugre.com/) | [`augre.json`](bucket/augre.json) | `0.1.66` | Free desktop EPUB reader that reads books aloud with on-device AI voices. | `scoop install nautilus-bucket/augre` |
 | [axis](https://github.com/PR0Gorib/Axis) | [`axis.json`](bucket/axis.json) | `1.9.0` | Compare, rank, and organize anything (games, movies, tech, etc.). Use bucket prefix to avoid `extras/axis`. | `scoop install nautilus-bucket/axis` |
 | [clips-studio](https://github.com/ColinGPT9/clips-studio) | [`clips-studio.json`](bucket/clips-studio.json) | `3.0.0` | Clips Kitty — local AI video clipper that turns long streams and raw gameplay into auto-captioned Shorts, Reels, and TikToks. | `scoop install nautilus-bucket/clips-studio` |
 | [clone-hero-chart-manager](https://github.com/xlzipx/clone-hero-chart-manager) | [`clone-hero-chart-manager.json`](bucket/clone-hero-chart-manager.json) | `1.7.1` | Search, preview, download and convert Clone Hero and YARG charts from RhythmVerse and Chorus Encore. | `scoop install nautilus-bucket/clone-hero-chart-manager` |
@@ -41,7 +41,7 @@ scoop install nautilus-bucket/axis
 | [harbor-lite](https://github.com/crazyrabbit0/harbor) | [`harbor-lite.json`](bucket/harbor-lite.json) | `0.9.251` | Community continuation of Harbor Stremio client with restored post-sunset Trakt/MAL/AniList integrations and standard NSIS packaging. | `scoop install nautilus-bucket/harbor-lite` |
 | [hjsplit](https://sourceforge.net/app/hjsplit/) | [`hjsplit.json`](bucket/hjsplit.json) | `3.0` | Freeware standalone file splitter and joiner utility for Windows. | `scoop install nautilus-bucket/hjsplit` |
 | [lastwave](https://github.com/Clash-Projects/LastWave-Desktop) | [`lastwave.json`](bucket/lastwave.json) | `3.3.1` | High-Resolution Lossless Desktop Music Player for Windows, Linux & macOS. | `scoop install nautilus-bucket/lastwave` |
-| [magnitude](https://github.com/magnitudedev/magnitude) | [`magnitude.json`](bucket/magnitude.json) | `0.3.58` | Local inference engine that tiers models across GPU, RAM and SSD, with a desktop app and OpenAI-compatible server. | `scoop install nautilus-bucket/magnitude` |
+| [magnitude](https://github.com/magnitudedev/magnitude) | [`magnitude.json`](bucket/magnitude.json) | `0.3.59` | Local inference engine that tiers models across GPU, RAM and SSD, with a desktop app and OpenAI-compatible server. | `scoop install nautilus-bucket/magnitude` |
 | [millennium](https://github.com/SteamClientHomebrew/Millennium) | [`millennium.json`](bucket/millennium.json) | `3.10.0` | Modding framework for Steam desktop client themes & plugins with multi-location Steam detection. | `scoop install nautilus-bucket/millennium` |
 | [nectarlink](https://github.com/thtbee/nectarlink) | [`nectarlink.json`](bucket/nectarlink.json) | `0.1.7` | Local-first, encrypted Android-to-PC bridge for notifications, messages, calls, clipboard, files, screen mirroring, and webcam. | `scoop install nautilus-bucket/nectarlink` |
 | [neverwrite](https://github.com/jsgrrchg/NeverWrite) | [`neverwrite.json`](bucket/neverwrite.json) | `0.8.18` | Your ultimate agentic markdown workspace. | `scoop install nautilus-bucket/neverwrite` |

@@ -1,16 +1,16 @@
 {
-    "version": "0.8.17",
+    "version": "0.8.18",
     "description": "Your ultimate agentic markdown workspace",
     "homepage": "https://neverwrite.app/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.17/NeverWrite_0.8.17_Windows_x64_Setup.exe",
-            "hash": "3a614cc2b1a75642396516a8ced05d3c1ddc4cabbeb914a30e86b7cb04973ab0"
+            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.18/NeverWrite_0.8.18_Windows_x64_Setup.exe",
+            "hash": "8c666029de294b20f2592fbbfceaa229886add4b5d771c715d64ee7ddb3efe1a"
         },
         "arm64": {
-            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.17/NeverWrite_0.8.17_Windows_ARM64_Setup.exe",
-            "hash": "511a5fd137bbbf1d613454db8bf020a42405917f3355ee528c68e31ffa9efa6a"
+            "url": "https://github.com/jsgrrchg/NeverWrite/releases/download/v0.8.18/NeverWrite_0.8.18_Windows_ARM64_Setup.exe",
+            "hash": "97e0d0e4b7acf295c94caf185a3c3d2efac0ec15973d023e66813793448999f8"
         }
     },
     "installer": {

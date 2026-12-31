@@ -2,7 +2,7 @@
     "version": "3.0.0",
     "description": "Clips Kitty — free, open-source local AI video clipper that turns long streams and raw gameplay recordings into auto-captioned Shorts, Reels, and TikToks.",
     "homepage": "https://github.com/ColinGPT9/clips-studio",
-    "license": "AGPL-3.0-or-later",
+    "license": "Apache-2.0",
     "notes": [
         "Clips Studio was renamed to Clips Kitty at v1.1.3; both 'clips-studio' and 'clips-kitty' shims are provided.",
         "Bundled with FFmpeg, Ollama runtime, Whisper, YOLOv8, and TalkNet weights. On first launch, the setup wizard downloads a local LLM (e.g. Gemma) based on your GPU VRAM, or you can connect OpenRouter.",

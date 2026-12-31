@@ -1,15 +1,73 @@
 {
-    "version": "2.0.14-canary.1",
+    "version": "2.1.0-beta.3.14.1",
     "description": "The power-user native Qt 6 desktop client for YouTube Music and Apple Music.",
     "homepage": "https://sfg545.dev/orchard/",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://depot.sfg545.dev/downloads/canary/2.0.14-canary.1/Orchard-Windows-x86_64.7z",
-            "hash": "f8c01d62e81f49a5d99445e3db3ef9b4b330318b805228500881ba980ad33ca5"
+            "url": "https://beta.sfg545.dev/updates/manifests/2.1.0-beta.3.14.1-win-x86_64.json#/orchard-manifest.json",
+            "hash": "302c15d32da11a8818985bba7deb07078d3ca0f4fcd38bf92986e5267e89f205"
         }
     },
-    "extract_dir": "Orchard",
+    "installer": {
+        "script": [
+            "Add-Type -AssemblyName System.Net.Http",
+            "$envObj = Get-Content -LiteralPath \"$dir\\orchard-manifest.json\" -Raw | ConvertFrom-Json",
+            "$manifest = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($envObj.payload)) | ConvertFrom-Json",
+            "if ($manifest.version -ne $version) { throw \"Orchard manifest version '$($manifest.version)' does not match expected '$version'.\" }",
+            "$items = New-Object System.Collections.Generic.List[object]",
+            "foreach ($f in $manifest.files) { $items.Add(@{ Dest = (Join-Path $dir ($f.path -replace '/', '\\')); File = $f }) }",
+            "foreach ($prop in $manifest.components.PSObject.Properties) {",
+            "    $comp = $prop.Name",
+            "    foreach ($f in $prop.Value.files) {",
+            "        $rel = [string]$f.path",
+            "        if ($comp -eq 'qt' -and $rel.StartsWith('plugins/')) { $rel = $rel.Substring(8) }",
+            "        elseif ($comp -eq 'models') { $rel = \"models/$rel\" }",
+            "        elseif ($comp -eq 'ffmpeg' -and $rel -eq 'LICENSE.txt') { $rel = 'ffmpeg-LICENSE.txt' }",
+            "        $items.Add(@{ Dest = (Join-Path $dir ($rel -replace '/', '\\')); File = $f })",
+            "    }",
+            "}",
+            "$objHashes = New-Object System.Collections.Generic.HashSet[string]",
+            "foreach ($it in $items) {",
+            "    $parent = Split-Path -Parent $it.Dest",
+            "    if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }",
+            "    if ($it.File.chunks) { foreach ($c in $it.File.chunks) { [void]$objHashes.Add([string]$c.sha256) } }",
+            "    elseif ($it.File.size -gt 0) { [void]$objHashes.Add([string]$it.File.sha256) }",
+            "}",
+            "$objDir = Join-Path $dir '.orchard-objs'",
+            "New-Item -ItemType Directory -Path $objDir -Force | Out-Null",
+            "[System.Net.ServicePointManager]::DefaultConnectionLimit = 32",
+            "$handler = New-Object System.Net.Http.HttpClientHandler",
+            "$client = New-Object System.Net.Http.HttpClient($handler)",
+            "$client.Timeout = [TimeSpan]::FromMinutes(5)",
+            "try {",
+            "    $queue = @($objHashes)",
+            "    for ($i = 0; $i -lt $queue.Count; $i += 16) {",
+            "        $batch = $queue[$i..([Math]::Min($i + 15, $queue.Count - 1))]",
+            "        $tasks = foreach ($h in $batch) { @{ Hash = $h; Task = $client.GetByteArrayAsync(\"https://beta.sfg545.dev/updates/objects/$h\") } }",
+            "        [System.Threading.Tasks.Task]::WaitAll(($tasks | ForEach-Object { $_.Task }))",
+            "        foreach ($t in $tasks) { [System.IO.File]::WriteAllBytes((Join-Path $objDir $t.Hash), $t.Task.Result) }",
+            "    }",
+            "} finally { $client.Dispose(); $handler.Dispose() }",
+            "$sha = [System.Security.Cryptography.SHA256]::Create()",
+            "try {",
+            "    foreach ($it in $items) {",
+            "        $out = [System.IO.File]::Create($it.Dest)",
+            "        try {",
+            "            if ($it.File.chunks) {",
+            "                foreach ($c in $it.File.chunks) { $cb = [System.IO.File]::ReadAllBytes((Join-Path $objDir ([string]$c.sha256))); $out.Write($cb, 0, $cb.Length) }",
+            "            } elseif ($it.File.size -gt 0) {",
+            "                $cb = [System.IO.File]::ReadAllBytes((Join-Path $objDir ([string]$it.File.sha256))); $out.Write($cb, 0, $cb.Length)",
+            "            }",
+            "        } finally { $out.Close() }",
+            "        $fs = [System.IO.File]::OpenRead($it.Dest)",
+            "        try { $actual = [System.BitConverter]::ToString($sha.ComputeHash($fs)).Replace('-', '').ToLowerInvariant() } finally { $fs.Close() }",
+            "        if ($actual -ne $it.File.sha256) { throw \"SHA-256 mismatch for '$($it.Dest)': expected $($it.File.sha256), got $actual\" }",
+            "    }",
+            "} finally { $sha.Dispose() }",
+            "Remove-Item -LiteralPath $objDir, \"$dir\\orchard-manifest.json\" -Recurse -Force"
+        ]
+    },
     "bin": "orchard.exe",
     "shortcuts": [
         [
@@ -18,13 +76,14 @@
         ]
     ],
     "checkver": {
-        "url": "https://depot.sfg545.dev/releases/canary-notes.json",
-        "jsonpath": "$[0].version"
+        "url": "https://beta.sfg545.dev/updates/win-x86_64/canary/index.json",
+        "script": "[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String(($page | ConvertFrom-Json).payload))",
+        "jsonpath": "$.version"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://depot.sfg545.dev/downloads/canary/$version/Orchard-Windows-x86_64.7z"
+                "url": "https://beta.sfg545.dev/updates/manifests/$version-win-x86_64.json#/orchard-manifest.json"
             }
         }
     }

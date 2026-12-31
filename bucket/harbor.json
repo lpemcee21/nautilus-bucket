@@ -49,9 +49,9 @@
         ]
     ],
     "checkver": {
-        "url": "https://api.github.com/repos/HarborCommunity/Harbor/releases/latest",
+        "github": "https://api.github.com/repos/HarborCommunity/Harbor/releases/latest",
         "jsonpath": "$.assets[*].browser_download_url",
-        "regex": "/releases/download/v(?<tag>[^/]+)/(?<file>harbor-shipyard-v([\\d.]+(?:-beta)?)(?:-stable)?(?:-windows)?\\.exe)"
+        "regex": "/releases/download/v(?<tag>[^/]+)/(?<file>harbor-shipyard-v([\\d.]+(?:-(?:alpha|beta|rc)(?:\\.\\d+)?)?)(?:-stable)?(?:-windows)?\\.exe)"
     },
     "autoupdate": {
         "architecture": {

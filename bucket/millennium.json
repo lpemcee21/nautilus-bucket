@@ -135,7 +135,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/SteamClientHomebrew/Millennium/releases/download/v$version/millennium-v$version-windows-x86_64.zip"
+                "url": "https://github.com/SteamClientHomebrew/Millennium/releases/download/v$version/millennium-v$version-windows-x86_64.zip",
+                "hash": {
+                    "url": "$baseurl/millennium-v$version-windows-x86_64.sha256"
+                }
             }
         }
     }

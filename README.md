@@ -30,7 +30,7 @@ scoop install nautilus-bucket/axis
 
 | App | Manifest | Version | Description | Install Command |
 |-----|----------|---------|-------------|-----------------|
-| [augre](https://getaugre.com/) | [`augre.json`](bucket/augre.json) | `0.1.66` | Free desktop EPUB reader that reads books aloud with on-device AI voices. | `scoop install nautilus-bucket/augre` |
+| [augre](https://getaugre.com/) | [`augre.json`](bucket/augre.json) | `0.1.68` | Free desktop EPUB reader that reads books aloud with on-device AI voices. | `scoop install nautilus-bucket/augre` |
 | [axis](https://github.com/PR0Gorib/Axis) | [`axis.json`](bucket/axis.json) | `1.9.0` | Compare, rank, and organize anything (games, movies, tech, etc.). Use bucket prefix to avoid `extras/axis`. | `scoop install nautilus-bucket/axis` |
 | [clips-studio](https://github.com/ColinGPT9/clips-studio) | [`clips-studio.json`](bucket/clips-studio.json) | `3.0.0` | Clips Kitty — local AI video clipper that turns long streams and raw gameplay into auto-captioned Shorts, Reels, and TikToks. | `scoop install nautilus-bucket/clips-studio` |
 | [clone-hero-chart-manager](https://github.com/xlzipx/clone-hero-chart-manager) | [`clone-hero-chart-manager.json`](bucket/clone-hero-chart-manager.json) | `1.7.1` | Search, preview, download and convert Clone Hero and YARG charts from RhythmVerse and Chorus Encore. | `scoop install nautilus-bucket/clone-hero-chart-manager` |

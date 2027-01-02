@@ -1,12 +1,12 @@
 {
-    "version": "2.1.0-beta.3.14.1",
+    "version": "2.1.0-beta.3.15",
     "description": "The power-user native Qt 6 desktop client for YouTube Music and Apple Music.",
     "homepage": "https://sfg545.dev/orchard/",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://beta.sfg545.dev/updates/manifests/2.1.0-beta.3.14.1-win-x86_64.json#/orchard-manifest.json",
-            "hash": "302c15d32da11a8818985bba7deb07078d3ca0f4fcd38bf92986e5267e89f205"
+            "url": "https://beta.sfg545.dev/updates/manifests/2.1.0-beta.3.15-win-x86_64.json#/orchard-manifest.json",
+            "hash": "96c1d39514065ff33f7c7cd6e988d09a3c590d0d681e606f89300d0e9781444a"
         }
     },
     "installer": {
